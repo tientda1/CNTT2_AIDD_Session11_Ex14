@@ -1,0 +1,3 @@
+867b70e test: thêm test đỏ cho ràng buộc tiêu đề khi tạo lịch
+b67da0e Thêm quy ước TDD v1, lời giao mẫu và danh sách kiểm
+704c8a5 Bản nhận được từ starter-booking-app

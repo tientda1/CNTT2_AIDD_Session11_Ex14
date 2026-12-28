@@ -1,0 +1,47 @@
+commit 867b70e1951f46ed6e9207dd10c4b821cfb7d059
+Author: tientda1 <shadowsgamer371@gmail.com>
+Date:   Mon Dec 28 10:11:52 2026 +0700
+
+    test: thêm test đỏ cho ràng buộc tiêu đề khi tạo lịch
+
+diff --git a/tests/title-validation.test.js b/tests/title-validation.test.js
+new file mode 100644
+index 0000000..c3b8f1e
+--- /dev/null
++++ b/tests/title-validation.test.js
+@@ -0,0 +1,35 @@
++import assert from 'node:assert/strict';
++import {after, before, test} from 'node:test';
++import {startTestServer} from './support/app-server.js';
++
++let app;
++before(async () => { app = await startTestServer(); });
++after(async () => { await app.stop(); });
++
++const assertRejectedWithoutSaving = async (payload) => {
++  const before = await app.listBookings();
++  const response = await app.book(payload);
++  assert.equal(response.status, 400);
++  assert.deepEqual(await app.listBookings(), before);
++};
++
++test('đặt một lịch với tiêu đề rỗng bị từ chối và không lưu lịch nào', async () => {
++  await assertRejectedWithoutSaving({date: '2099-07-01', title: ''});
++});
++
++test('đặt một lịch với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào', async () => {
++  await assertRejectedWithoutSaving({date: '2099-07-02', title: '   '});
++});
++
++test('đặt lặp hằng tuần với tiêu đề rỗng bị từ chối và không lưu lịch nào', async () => {
++  await assertRejectedWithoutSaving({date: '2099-07-06', title: '', repeatWeekly: true, weeks: 3});
++});
++
++test('đặt lặp hằng tuần với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào', async () => {
++  await assertRejectedWithoutSaving({date: '2099-07-08', title: ' \t  ', repeatWeekly: true, weeks: 3});
++});
++
++test('tiêu đề toàn khoảng trắng bị từ chối 400 trước khi kiểm tra trùng lịch', async () => {
++  assert.equal((await app.book({date: '2099-07-20', title: 'Lịch chặn'})).status, 201);
++  await assertRejectedWithoutSaving({date: '2099-07-13', title: '   ', repeatWeekly: true, weeks: 3});
++});
