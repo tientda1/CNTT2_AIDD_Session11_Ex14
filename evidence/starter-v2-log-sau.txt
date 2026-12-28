@@ -1,0 +1,2 @@
+df6fc2d test: thêm test đỏ cho kiểm tra nội dung chỉ gồm khoảng trắng khi tạo lịch
+881f51f Bản nhận được starter-booking-app + quy ước TDD v2

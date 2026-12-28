@@ -1,0 +1,46 @@
+commit df6fc2d65d8445475f7542c825f075c92eee962c
+Author: tientda1 <shadowsgamer371@gmail.com>
+Date:   Mon Dec 28 10:13:39 2026 +0700
+
+    test: thêm test đỏ cho kiểm tra nội dung chỉ gồm khoảng trắng khi tạo lịch
+
+diff --git a/tests/booking-title-validation.test.js b/tests/booking-title-validation.test.js
+new file mode 100644
+index 0000000..2a71f60
+--- /dev/null
++++ b/tests/booking-title-validation.test.js
+@@ -0,0 +1,34 @@
++import assert from 'node:assert/strict';
++import {after, before, test} from 'node:test';
++import {startTestServer} from './support/app-server.js';
++
++let app;
++before(async () => { app = await startTestServer(); });
++after(async () => { await app.stop(); });
++
++const bookingsOnDates = async (dates) => (await app.listBookings()).filter((item) => dates.includes(item.date));
++
++test('lịch đơn có nội dung chỉ gồm khoảng trắng trả 400 và không lưu lịch', async () => {
++  const response = await app.book({date: '2099-07-01', title: '   '});
++  assert.equal(response.status, 400);
++  assert.deepEqual(await bookingsOnDates(['2099-07-01']), []);
++});
++
++test('lịch lặp hằng tuần có nội dung chỉ gồm khoảng trắng trả 400 và không lưu lịch nào', async () => {
++  const dates = ['2099-07-08', '2099-07-15', '2099-07-22'];
++  const response = await app.book({date: dates[0], title: ' \t  ', repeatWeekly: true, weeks: 3});
++  assert.equal(response.status, 400);
++  assert.deepEqual(await bookingsOnDates(dates), []);
++});
++
++// test hồi quy: phần "thiếu/rỗng nội dung" đã được chặn sẵn ở bước kiểm tra đầu vào
++test('test hồi quy: thiếu hoặc để rỗng nội dung bị từ chối 400 với cả lịch đơn và lịch lặp', async () => {
++  const dates = ['2099-07-29', '2099-08-05', '2099-08-12', '2099-08-19'];
++  const missing = await app.book({date: dates[0], title: undefined});
++  assert.equal(missing.status, 400);
++  const emptySingle = await app.book({date: dates[1], title: ''});
++  assert.equal(emptySingle.status, 400);
++  const emptyWeekly = await app.book({date: dates[2], title: '', repeatWeekly: true, weeks: 3});
++  assert.equal(emptyWeekly.status, 400);
++  assert.deepEqual(await bookingsOnDates(dates), []);
++});

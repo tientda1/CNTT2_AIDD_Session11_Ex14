@@ -1,0 +1,37 @@
+✔ đặt được một lịch hợp lệ (191.1755ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (17.1442ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (32.4026ms)
+✔ hai lịch liền kề đều được nhận (58.4465ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (46.9554ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (10.6276ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (34.865ms)
+✔ hủy lịch không tồn tại trả 404 (15.4088ms)
+✖ lịch bắt đầu đúng lúc lịch trước kết thúc phải bị từ chối (205.8877ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 522.4256
+
+✖ failing tests:
+
+test at tests\new-request.test.js:9:1
+✖ lịch bắt đầu đúng lúc lịch trước kết thúc phải bị từ chối (205.8877ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/dun/AppData/Local/Temp/commandcode/C--Users-dun-Downloads-homework-session-11-bank/0321b8a6-020e-456b-b6f7-3611e55182b1/scratchpad/trial-ex02-v2/app/tests/new-request.test.js:12:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

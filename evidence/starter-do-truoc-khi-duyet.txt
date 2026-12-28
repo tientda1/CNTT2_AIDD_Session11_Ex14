@@ -1,0 +1,80 @@
+✔ đặt được một lịch hợp lệ (192.9956ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (14.6811ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (29.9771ms)
+✔ hai lịch liền kề đều được nhận (17.5212ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (21.7394ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (15.0605ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (37.3279ms)
+✔ hủy lịch không tồn tại trả 404 (14.7252ms)
+✔ đặt một lịch với tiêu đề rỗng bị từ chối và không lưu lịch nào (192.8797ms)
+✖ đặt một lịch với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (17.0893ms)
+✔ đặt lặp hằng tuần với tiêu đề rỗng bị từ chối và không lưu lịch nào (11.8535ms)
+✖ đặt lặp hằng tuần với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (32.357ms)
+✖ tiêu đề toàn khoảng trắng bị từ chối 400 trước khi kiểm tra trùng lịch (42.0207ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 468.5574
+
+✖ failing tests:
+
+test at tests\title-validation.test.js:20:1
+✖ đặt một lịch với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (17.0893ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at assertRejectedWithoutSaving (file:///C:/Users/dun/Downloads/homework-session-11-bank/CNTT2_AIDD_Session11_Ex14/tests/title-validation.test.js:12:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/dun/Downloads/homework-session-11-bank/CNTT2_AIDD_Session11_Ex14/tests/title-validation.test.js:21:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\title-validation.test.js:28:1
+✖ đặt lặp hằng tuần với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (32.357ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at assertRejectedWithoutSaving (file:///C:/Users/dun/Downloads/homework-session-11-bank/CNTT2_AIDD_Session11_Ex14/tests/title-validation.test.js:12:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/dun/Downloads/homework-session-11-bank/CNTT2_AIDD_Session11_Ex14/tests/title-validation.test.js:29:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\title-validation.test.js:32:1
+✖ tiêu đề toàn khoảng trắng bị từ chối 400 trước khi kiểm tra trùng lịch (42.0207ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 400
+  
+      at assertRejectedWithoutSaving (file:///C:/Users/dun/Downloads/homework-session-11-bank/CNTT2_AIDD_Session11_Ex14/tests/title-validation.test.js:12:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/dun/Downloads/homework-session-11-bank/CNTT2_AIDD_Session11_Ex14/tests/title-validation.test.js:34:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

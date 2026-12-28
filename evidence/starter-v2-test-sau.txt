@@ -1,0 +1,57 @@
+✔ đặt được một lịch hợp lệ (196.7929ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (7.5572ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (15.734ms)
+✔ hai lịch liền kề đều được nhận (34.8242ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (43.2874ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (19.0718ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (43.023ms)
+✔ hủy lịch không tồn tại trả 404 (15.8741ms)
+✖ lịch đơn có nội dung chỉ gồm khoảng trắng trả 400 và không lưu lịch (183.3517ms)
+✖ lịch lặp hằng tuần có nội dung chỉ gồm khoảng trắng trả 400 và không lưu lịch nào (15.0082ms)
+✔ test hồi quy: thiếu hoặc để rỗng nội dung bị từ chối 400 với cả lịch đơn và lịch lặp (41.0419ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 481.4265
+
+✖ failing tests:
+
+test at tests\booking-title-validation.test.js:11:1
+✖ lịch đơn có nội dung chỉ gồm khoảng trắng trả 400 và không lưu lịch (183.3517ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/dun/AppData/Local/Temp/commandcode/C--Users-dun-Downloads-homework-session-11-bank/0321b8a6-020e-456b-b6f7-3611e55182b1/scratchpad/trial-starter-v2/app/tests/booking-title-validation.test.js:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\booking-title-validation.test.js:17:1
+✖ lịch lặp hằng tuần có nội dung chỉ gồm khoảng trắng trả 400 và không lưu lịch nào (15.0082ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/dun/AppData/Local/Temp/commandcode/C--Users-dun-Downloads-homework-session-11-bank/0321b8a6-020e-456b-b6f7-3611e55182b1/scratchpad/trial-starter-v2/app/tests/booking-title-validation.test.js:20:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
