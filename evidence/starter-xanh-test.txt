@@ -1,0 +1,21 @@
+✔ đặt được một lịch hợp lệ (209.4603ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (15.325ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (15.9758ms)
+✔ hai lịch liền kề đều được nhận (41.5683ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (35.9839ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (20.9258ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (56.7037ms)
+✔ hủy lịch không tồn tại trả 404 (1.4445ms)
+✔ đặt một lịch với tiêu đề rỗng bị từ chối và không lưu lịch nào (216.4856ms)
+✔ đặt một lịch với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (23.8325ms)
+✔ đặt lặp hằng tuần với tiêu đề rỗng bị từ chối và không lưu lịch nào (46.6181ms)
+✔ đặt lặp hằng tuần với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (30.6815ms)
+✔ tiêu đề toàn khoảng trắng bị từ chối 400 trước khi kiểm tra trùng lịch (62.3292ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.8864

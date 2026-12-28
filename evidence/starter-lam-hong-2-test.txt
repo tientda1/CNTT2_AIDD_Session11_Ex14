@@ -1,0 +1,41 @@
+✔ đặt được một lịch hợp lệ (257.5238ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.8098ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (30.5002ms)
+✖ hai lịch liền kề đều được nhận (15.3931ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (32.3123ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (21.5144ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (55.2176ms)
+✔ hủy lịch không tồn tại trả 404 (16.4526ms)
+✔ đặt một lịch với tiêu đề rỗng bị từ chối và không lưu lịch nào (188.711ms)
+✔ đặt một lịch với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (6.8847ms)
+✔ đặt lặp hằng tuần với tiêu đề rỗng bị từ chối và không lưu lịch nào (23.2761ms)
+✔ đặt lặp hằng tuần với tiêu đề chỉ gồm khoảng trắng bị từ chối và không lưu lịch nào (32.3181ms)
+✔ tiêu đề toàn khoảng trắng bị từ chối 400 trước khi kiểm tra trùng lịch (60.8017ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.0035
+
+✖ failing tests:
+
+test at tests\booking-basics.test.js:27:1
+✖ hai lịch liền kề đều được nhận (15.3931ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at TestContext.<anonymous> (file:///C:/Users/dun/Downloads/homework-session-11-bank/CNTT2_AIDD_Session11_Ex14/tests/booking-basics.test.js:30:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

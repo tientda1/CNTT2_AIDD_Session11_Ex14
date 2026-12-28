@@ -1,0 +1,14 @@
+warning: in the working copy of 'server/index.js', LF will be replaced by CRLF the next time Git touches it
+diff --git a/server/index.js b/server/index.js
+index 07bfd1e..aaa1a7a 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -114,7 +114,7 @@ createServer(async (request, response) => {
+     } = JSON.parse(raw);
+ 
+     const isValidDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
+-    const hasTitle = typeof title === 'string' && title.trim().length > 0;
++    const hasTitle = Boolean(title);
+     if (!roomId || !owner || !hasTitle || !isValidDate || !startTime || !endTime || endTime <= startTime) {
+       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
+     }

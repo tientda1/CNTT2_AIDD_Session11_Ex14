@@ -1,0 +1,20 @@
+commit 05b958ec2cfd03ddbccc66168100a3083740f3df
+Author: tientda1 <shadowsgamer371@gmail.com>
+Date:   Mon Dec 28 10:15:15 2026 +0700
+
+    feat: từ chối tiêu đề rỗng hoặc chỉ gồm khoảng trắng khi tạo lịch
+
+diff --git a/server/index.js b/server/index.js
+index 5eb9e5c..07bfd1e 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -114,7 +114,8 @@ createServer(async (request, response) => {
+     } = JSON.parse(raw);
+ 
+     const isValidDate = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
+-    if (!roomId || !owner || !title || !isValidDate || !startTime || !endTime || endTime <= startTime) {
++    const hasTitle = typeof title === 'string' && title.trim().length > 0;
++    if (!roomId || !owner || !hasTitle || !isValidDate || !startTime || !endTime || endTime <= startTime) {
+       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
+     }
+ 

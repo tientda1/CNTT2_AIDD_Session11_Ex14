@@ -1,0 +1,4 @@
+05b958e feat: từ chối tiêu đề rỗng hoặc chỉ gồm khoảng trắng khi tạo lịch
+ ai-log.md       | 16 +++++++---------
+ server/index.js |  3 ++-
+ 2 files changed, 9 insertions(+), 10 deletions(-)
